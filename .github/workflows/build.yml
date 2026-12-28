@@ -7,13 +7,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o DELIX-CLIENT-source.zip
+      - run: unzip -o "DELIX-CLIENT-source*.zip"
 
       - name: Fix code
-        working-directory: delix-client/src/main/java/com/delix/client
+        working-directory: DELIX-CLIENT
         run: |
-          sed -i 's/create("category\.delix")/create(net.minecraft.util.Identifier.of("delix", "main"))/' DelixClient.java
-          sed -i '/renderBackground(ctx/d' DelixScreen.java
+          sed -i '/dependencyResolutionManagement/d' settings.gradle
+          F=src/main/java/com/delix/client/DelixClient.java
+          sed -i 's/"category\.delix\.main"/KeyMapping.Category.register(Identifier.fromNamespaceAndPath("delix", "main"))/' $F
+          sed -i 's/screen\.addRenderableWidget(/net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen).add(/' $F
 
       - uses: actions/setup-java@v4
         with:
@@ -25,9 +27,9 @@ jobs:
           gradle-version: 9.2.1
 
       - run: gradle build
-        working-directory: delix-client
+        working-directory: DELIX-CLIENT
 
       - uses: actions/upload-artifact@v4
         with:
           name: delix-client
-          path: delix-client/build/libs/*.jar
+          path: DELIX-CLIENT/build/libs/*.jar
