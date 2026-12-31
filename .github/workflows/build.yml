@@ -23,6 +23,7 @@ jobs:
         run: |
           F=$(find project -name 'build.gradle*' | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
           cd "$(dirname "$F")"
+          sed -i '/reobfJar/d' build.gradle*
           gradle build
 
       - uses: actions/upload-artifact@v4
