@@ -8,15 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o "DELIX-CLIENT-source*.zip"
-
-      - name: Fix code
-        working-directory: DELIX-CLIENT
-        run: |
-          sed -i '/dependencyResolutionManagement/d' settings.gradle
-          F=src/main/java/com/delix/client/DelixClient.java
-          sed -i 's/"category\.delix\.main"/KeyMapping.Category.register(Identifier.fromNamespaceAndPath("delix", "main"))/' $F
-          sed -i 's/screen\.addRenderableWidget(/net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen).add(/' $F
+      - run: unzip -o CheatClient-1.21-src.zip -d project
 
       - uses: actions/setup-java@v4
         with:
@@ -25,12 +17,15 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.2.1
+          gradle-version: 8.14
 
-      - run: gradle build
-        working-directory: DELIX-CLIENT
+      - name: Build
+        run: |
+          F=$(find project -name 'build.gradle*' | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          cd "$(dirname "$F")"
+          gradle build
 
       - uses: actions/upload-artifact@v4
         with:
-          name: delix-client
-          path: DELIX-CLIENT/build/libs/*.jar
+          name: cheat-client
+          path: project/**/build/libs/*.jar
