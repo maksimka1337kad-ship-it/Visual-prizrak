@@ -16,6 +16,7 @@ jobs:
           sed -i 's/public CheatClient(IEventBus modEventBus) {/public CheatClient() { IEventBus modEventBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();/' CheatClient.java
           sed -i 's/public boolean isPauseScreen/public void renderBackground(GuiGraphics g, int x, int y, float p) {}\n    @Override\n    public boolean isPauseScreen/' gui/ClickGui.java
           sed -i 's/return armor.getDefense() \* 10 + armor.getToughness() \* 5;/return (int) (armor.getDefense() * 10 + armor.getToughness() * 5);/' module/player/AutoArmor.java
+          sed -i '342{/@Override/d}' gui/ClickGui.java
 
       - uses: actions/setup-java@v4
         with:
