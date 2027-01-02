@@ -21,6 +21,8 @@ jobs:
           sed -i '/class ClickGui.*{/a private void drawPlayer(GuiGraphics g, int x, int y, int s, float mx, float my, net.minecraft.world.entity.LivingEntity e) { drawPlayer(g, x - s, y - 2 * s, x + s, y, s, 0.0625F, mx, my, e); }' gui/ClickGui.java
           sed -i '/class ClickGui.*{/a private void drawPlayer(GuiGraphics g, int a, int b, int c, int d, int s, float o, float mx, float my, net.minecraft.world.entity.LivingEntity e) { net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(g, a, b, c, d, s, o, mx, my, e); }' gui/ClickGui.java
           sed -i 's/RenderGuiEvent\.Post/CustomizeGuiOverlayEvent.Chat/g; s/RenderGuiEvent/CustomizeGuiOverlayEvent/g' gui/HudOverlay.java
+          sed -i 's/\.getGameTimeDeltaPartialTick(true)//g' gui/WorldRenderHook.java
+          sed -i 's/getPartialTickTime()/getPartialTick()/g' gui/WorldRenderHook.java
 
       - uses: actions/setup-java@v4
         with:
